@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface rounded-lg shadow-card border border-border;
+  }
+  
+  .input {
+    @apply flex h-10 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  
+  .button {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+  
+  .button-primary {
+    @apply button bg-primary text-white hover:bg-primary/90 h-10 px-4 py-2;
+  }
+  
+  .button-secondary {
+    @apply button bg-surface border border-border hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2;
+  }
+  
+  .slider {
+    @apply relative flex w-full touch-none select-none items-center;
+  }
+  
+  .slider-track {
+    @apply relative h-2 w-full grow overflow-hidden rounded-full bg-border;
+  }
+  
+  .slider-range {
+    @apply absolute h-full bg-primary;
+  }
+  
+  .slider-thumb {
+    @apply block h-5 w-5 rounded-full border-2 border-primary bg-surface ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+}
